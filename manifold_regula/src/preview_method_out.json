@@ -1,0 +1,66 @@
+{
+  "metadata": {
+    "method_name": "Manifold-Regularized HMM (MR-HMM)",
+    "description": "HMM with state embeddings on a learned Riemannian manifold. Transitions: softmax(-λ d_g(φ_i,φ_j)² + θ_ij). SPD metric g=LL^T via Cholesky; optimized with gradient ascent.",
+    "timestamp": "2026-05-03T11:49:55.587259Z",
+    "seed": 42,
+    "wall_clock_total_s": 191.1114044189453,
+    "success_summary": {
+      "swiss_procrustes_lt_015": false,
+      "swiss_procrustes_error": 1.1266318726128428,
+      "swiss_likelihood_ratio": -0.8180264342170235,
+      "unstructured_ratio_le_105": true,
+      "unstructured_ratio": -0.9999505316742882,
+      "pos_spearman_ge_065": false,
+      "pos_spearman_rho": 0.24467174616428353
+    },
+    "tasks": [
+      "SwissRoll",
+      "POSTagging",
+      "Unstructured"
+    ]
+  },
+  "datasets": [
+    {
+      "dataset": "mr_hmm_experiments",
+      "examples": [
+        {
+          "input": "{\"task\": \"SwissRoll\", \"seq_idx\": 0, \"observations\": [[5.534426488596554, 4.8001585579435195, -5.305481744921253], [4.96601617901177, 4.256422034128814, -5.599688065179968], [5.160316466208735, 4.64724...",
+          "output": "{\"true_states\": [7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7], \"task_results\": {\"StandardHMM\": ...",
+          "metadata_task": "SwissRoll",
+          "metadata_seq_idx": 0,
+          "metadata_n_states": 8,
+          "metadata_manifold_dim": 2,
+          "metadata_lambda": 0.1,
+          "predict_standardhmm": "[5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5]",
+          "predict_mr_hmm": "[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]",
+          "predict_neuralhmm": "[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]"
+        },
+        {
+          "input": "{\"task\": \"SwissRoll\", \"seq_idx\": 1, \"observations\": [[5.372126300357761, 4.649097133340487, -5.626047577170771], [5.130839965075242, 4.494747776681076, -5.129366810905951], [5.692089816029945, 4.99032...",
+          "output": "{\"true_states\": [7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7], \"task_results\": {\"StandardHMM\": ...",
+          "metadata_task": "SwissRoll",
+          "metadata_seq_idx": 1,
+          "metadata_n_states": 8,
+          "metadata_manifold_dim": 2,
+          "metadata_lambda": 0.1,
+          "predict_standardhmm": "[5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5]",
+          "predict_mr_hmm": "[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]",
+          "predict_neuralhmm": "[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]"
+        },
+        {
+          "input": "{\"task\": \"SwissRoll\", \"seq_idx\": 2, \"observations\": [[2.3449704983281183, 15.463644140067998, -8.082345769459748], [1.6810741431309015, 15.559085795735395, -7.785566721209102], [1.7978438724454107, 15...",
+          "output": "{\"true_states\": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], \"task_results\": {\"StandardHMM\": ...",
+          "metadata_task": "SwissRoll",
+          "metadata_seq_idx": 2,
+          "metadata_n_states": 8,
+          "metadata_manifold_dim": 2,
+          "metadata_lambda": 0.1,
+          "predict_standardhmm": "[3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]",
+          "predict_mr_hmm": "[6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6]",
+          "predict_neuralhmm": "[6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6]"
+        }
+      ]
+    }
+  ]
+}

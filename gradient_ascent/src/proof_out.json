@@ -1,0 +1,57 @@
+{
+  "proof_successful": true,
+  "verified": true,
+  "lean_code": "import Mathlib.Analysis.InnerProductSpace.Basic\nimport Mathlib.Tactic\n\n/-!\n# Gradient Ascent Descent Lemma for L-Smooth Functions\n\nThis file formalizes the key lemma that bridges classical EM likelihood monotonicity\nwith practical gradient-ascent M-steps in the MR-HMM setting.\n\n**Theorem (Gradient Ascent Increase for L-Smooth Q)**:\nLet Q : E → ℝ be L-smooth on a Hilbert space E, i.e.,\n  Q(y) ≥ Q(x) + ⟨∇Q(x), y - x⟩ - (L/2)‖y - x‖²\nFor step size η ≤ 1/L and gradient ascent update x_new = x + η • ∇Q(x):\n  Q(x_new) ≥ Q(x) + (η/2)‖∇Q(x)‖²\n\nThis fixes the vacuous Theorem 2 in the MR-HMM work by proving that gradient ascent\nwith η ≤ 1/L provably increases Q, and hence (by classical EM monotonicity) the\nlog-likelihood ℓ is monotonically non-decreasing.\n-/\n\nopen scoped InnerProductSpace\n\nvariable {E : Type*} [SeminormedAddCommGroup E] [InnerProductSpace ℝ E]\n\n/-! ## Helper Lemmas -/\n\n/-- The inner product of g with η • g equals η times the squared norm of g. -/\nlemma inner_smul_self (g : E) (η : ℝ) :\n    @inner ℝ E _ g (η • g) = η * ‖g‖ ^ 2 := by\n  rw [real_inner_smul_right, real_inner_self_eq_norm_sq]\n\n/-- The squared norm of a non-negative scalar multiple equals the square of the\n    scalar times the squared norm of the vector. -/\nlemma norm_smul_sq_nonneg (g : E) (η : ℝ) (hη : 0 ≤ η) :\n    ‖η • g‖ ^ 2 = η ^ 2 * ‖g‖ ^ 2 := by\n  rw [norm_smul, Real.norm_of_nonneg hη]\n  ring\n\n/-- Key algebraic inequality: for η > 0 with L * η ≤ 1 and L > 0,\n    we have η - L / 2 * η ^ 2 ≥ η / 2. -/\nlemma step_size_bound (L η : ℝ) (hL : 0 < L) (hη_pos : 0 < η) (hη_step : L * η ≤ 1) :\n    η - L / 2 * η ^ 2 ≥ η / 2 := by\n  nlinarith [mul_pos hL hη_pos]\n\n/-! ## Main Theorem -/\n\n/-- **Gradient Ascent Increase Lemma for L-Smooth Functions**\n\nGiven:\n- Q : E → ℝ is L-smooth (gradient Lipschitz), instantiated at y = x + η • g\n- L > 0 (Lipschitz constant of the gradient)\n- η > 0 (step size)\n- L * η ≤ 1 (step size condition, equivalent to η ≤ 1/L)\n- g = ∇Q(x) (gradient at x)\n\nThe L-smoothness descent lemma states:\n  Q(x + η • g) ≥ Q(x) + ⟨g, η • g⟩ - (L/2) * ‖η • g‖²\n\nConclusion:\n  Q(x + η • g) ≥ Q(x) + (η/2) * ‖g‖²\n\nThis proves that each gradient ascent step with step size η ≤ 1/L strictly\nincreases Q (unless g = 0, i.e., we are at a critical point).\n-/\ntheorem gradient_ascent_increase_lsmooth\n    (Q : E → ℝ) (x g : E) (L η : ℝ)\n    (hL : 0 < L)\n    (hη_pos : 0 < η)\n    (hη_step : L * η ≤ 1)\n    (hsmooth : Q (x + η • g) ≥ Q x + @inner ℝ E _ g (η • g) - L / 2 * ‖η • g‖ ^ 2) :\n    Q (x + η • g) ≥ Q x + η / 2 * ‖g‖ ^ 2 := by\n  have h1 : @inner ℝ E _ g (η • g) = η * ‖g‖ ^ 2 :=\n    inner_smul_self g η\n  have h2 : ‖η • g‖ ^ 2 = η ^ 2 * ‖g‖ ^ 2 :=\n    norm_smul_sq_nonneg g η (le_of_lt hη_pos)\n  nlinarith [sq_nonneg ‖g‖, mul_pos hL hη_pos, step_size_bound L η hL hη_pos hη_step]\n\n/-! ## Corollary: EM + Gradient Ascent Likelihood Monotonicity -/\n\n/-- **Corollary: EM Likelihood Monotonicity with Gradient Ascent M-step**\n\nIf Q is L-smooth and the M-step uses gradient ascent with η ≤ 1/L,\nthen the log-likelihood is non-decreasing.\n-/\ntheorem em_gradient_ascent_likelihood_monotone\n    (Q : E → ℝ) (x g : E) (L η : ℝ)\n    (ell : E → ℝ)\n    (hL : 0 < L)\n    (hη_pos : 0 < η)\n    (hη_step : L * η ≤ 1)\n    (hsmooth : Q (x + η • g) ≥ Q x + @inner ℝ E _ g (η • g) - L / 2 * ‖η • g‖ ^ 2)\n    (hem : ell (x + η • g) - ell x ≥ Q (x + η • g) - Q x) :\n    ell (x + η • g) ≥ ell x := by\n  have hQ : Q (x + η • g) ≥ Q x + η / 2 * ‖g‖ ^ 2 :=\n    gradient_ascent_increase_lsmooth Q x g L η hL hη_pos hη_step hsmooth\n  nlinarith [sq_nonneg ‖g‖, mul_pos hη_pos (by linarith : (0:ℝ) < 2)]",
+  "proof_explanation": "The proof formalizes the gradient ascent descent lemma for L-smooth functions in Lean 4 + Mathlib, addressing the core critique that Theorem 2 in the MR-HMM work is vacuous because exact M-step maximization is impossible in practice.\n\n**Proof Strategy (Algebraic, Analysis domain):**\n\nThe proof proceeds in three stages:\n\n1. **Helper Lemma 1 (inner_smul_self)**: ⟨g, η•g⟩_ℝ = η * ‖g‖². Proved using Mathlib's `real_inner_smul_right` (which gives ⟨x, r•y⟩ = r * ⟨x,y⟩) combined with `real_inner_self_eq_norm_sq` (which gives ⟨g,g⟩ = ‖g‖²). Two rewrites suffice.\n\n2. **Helper Lemma 2 (norm_smul_sq_nonneg)**: ‖η•g‖² = η² * ‖g‖². Proved using `norm_smul` (‖η•g‖ = ‖η‖ * ‖g‖, where ‖η‖ is the real norm) combined with `Real.norm_of_nonneg` to convert ‖η‖ → η when η ≥ 0, then `ring` to complete η² * ‖g‖².\n\n3. **Helper Lemma 3 (step_size_bound)**: The key arithmetic: η - (L/2)η² ≥ η/2 when L*η ≤ 1 and η > 0. This is equivalent to 1 - Lη/2 ≥ 1/2 when Lη ≤ 1. Proved by `nlinarith` with hint `mul_pos hL hη_pos`.\n\n4. **Main Theorem (gradient_ascent_increase_lsmooth)**: Given the L-smoothness hypothesis instantiated at y = x + η•g, rewrite inner product and norm using lemmas 1 and 2, then apply `nlinarith` with all three helper results as hints.\n\n5. **Corollary (em_gradient_ascent_likelihood_monotone)**: Chains the main theorem with the EM monotonicity hypothesis (Q increase ⟹ likelihood increase) via `nlinarith`.\n\n**Key Design Choices:**\n- Division avoided: η ≤ 1/L expressed as L*η ≤ 1 to avoid division in Lean hypotheses.\n- The smoothness condition is provided as a hypothesis (not derived from a differentiability assumption), making the theorem applicable to any function satisfying the quadratic upper bound.\n- Uses `@inner ℝ E _ g (η • g)` (explicit type annotation) rather than `⟪g, η • g⟫_ℝ` notation to avoid Unicode parsing issues in Lean files.\n- Works in a general real inner product space `[InnerProductSpace ℝ E]`, not just finite-dimensional spaces.",
+  "lemmas": [
+    {
+      "name": "inner_smul_self",
+      "statement": "lemma inner_smul_self (g : E) (η : ℝ) : @inner ℝ E _ g (η • g) = η * ‖g‖ ^ 2",
+      "compiler_out": "{\"success\": true, \"verified\": true, \"has_sorries\": false, \"errors\": [], \"warnings\": []}",
+      "is_compiler_verified": true,
+      "tactic": "rw [real_inner_smul_right, real_inner_self_eq_norm_sq]"
+    },
+    {
+      "name": "norm_smul_sq_nonneg",
+      "statement": "lemma norm_smul_sq_nonneg (g : E) (η : ℝ) (hη : 0 ≤ η) : ‖η • g‖ ^ 2 = η ^ 2 * ‖g‖ ^ 2",
+      "compiler_out": "{\"success\": true, \"verified\": true, \"has_sorries\": false, \"errors\": [], \"warnings\": []}",
+      "is_compiler_verified": true,
+      "tactic": "rw [norm_smul, Real.norm_of_nonneg hη]; ring"
+    },
+    {
+      "name": "step_size_bound",
+      "statement": "lemma step_size_bound (L η : ℝ) (hL : 0 < L) (hη_pos : 0 < η) (hη_step : L * η ≤ 1) : η - L / 2 * η ^ 2 ≥ η / 2",
+      "compiler_out": "{\"success\": true, \"verified\": true, \"has_sorries\": false, \"errors\": [], \"warnings\": []}",
+      "is_compiler_verified": true,
+      "tactic": "nlinarith [mul_pos hL hη_pos]"
+    },
+    {
+      "name": "gradient_ascent_increase_lsmooth",
+      "statement": "theorem gradient_ascent_increase_lsmooth (Q : E → ℝ) (x g : E) (L η : ℝ) (hL : 0 < L) (hη_pos : 0 < η) (hη_step : L * η ≤ 1) (hsmooth : Q (x + η • g) ≥ Q x + @inner ℝ E _ g (η • g) - L / 2 * ‖η • g‖ ^ 2) : Q (x + η • g) ≥ Q x + η / 2 * ‖g‖ ^ 2",
+      "compiler_out": "{\"success\": true, \"verified\": true, \"has_sorries\": false, \"errors\": [], \"warnings\": []}",
+      "is_compiler_verified": true,
+      "tactic": "nlinarith [sq_nonneg ‖g‖, mul_pos hL hη_pos, step_size_bound L η hL hη_pos hη_step]"
+    },
+    {
+      "name": "em_gradient_ascent_likelihood_monotone",
+      "statement": "theorem em_gradient_ascent_likelihood_monotone (Q : E → ℝ) (x g : E) (L η : ℝ) (ell : E → ℝ) (hL : 0 < L) (hη_pos : 0 < η) (hη_step : L * η ≤ 1) (hsmooth : Q (x + η • g) ≥ Q x + @inner ℝ E _ g (η • g) - L / 2 * ‖η • g‖ ^ 2) (hem : ell (x + η • g) - ell x ≥ Q (x + η • g) - Q x) : ell (x + η • g) ≥ ell x",
+      "compiler_out": "{\"success\": true, \"verified\": true, \"has_sorries\": false, \"errors\": [], \"warnings\": []}",
+      "is_compiler_verified": true,
+      "tactic": "nlinarith [sq_nonneg ‖g‖, mul_pos hη_pos ...]"
+    }
+  ],
+  "approaches_tried": [
+    {
+      "approach": "Using ⟪g, η • g⟫_ℝ Unicode notation in heredoc bash commands",
+      "reason_failed": "Unicode bracket characters were parsed incorrectly when passed via bash heredoc, causing 'expected token' parse errors in Lean. Fixed by writing files to disk and using @inner ℝ E _ g (η • g) explicit form."
+    },
+    {
+      "approach": "Module docstring /-! ... -/ before import statements",
+      "reason_failed": "Lean requires import statements at the very beginning of the file. Moving /-! docstring after imports resolved the 'invalid import command' error."
+    },
+    {
+      "approach": "norm_smul with abs_of_nonneg for norm_smul_sq",
+      "reason_failed": "After norm_smul, Lean uses ‖η‖ (Real.norm) not |η| (abs), so abs_of_nonneg pattern did not match. Fixed by using Real.norm_of_nonneg instead."
+    }
+  ]
+}

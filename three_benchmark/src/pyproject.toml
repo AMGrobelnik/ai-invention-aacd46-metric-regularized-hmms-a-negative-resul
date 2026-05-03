@@ -1,0 +1,12 @@
+[project]
+name = "mr-hmm-datasets"
+version = "1.0.0"
+requires-python = ">=3.12"
+dependencies = [
+    "loguru==0.7.3",
+    "numpy==2.4.4",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

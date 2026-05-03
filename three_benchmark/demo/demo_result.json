@@ -1,0 +1,13 @@
+{
+  "id": "gen_art_dataset_1",
+  "type": "code",
+  "title": "Three Benchmark Datasets for MR-HMM Validation",
+  "summary": "This artifact provides three benchmark datasets for validating the Manifold-Regularized Hidden Markov Model (MR-HMM), each in the exp_sel_data_out schema with per-sequence input/output pairs and flat metadata.\n\nDataset 1 (pos_tagging): 13,008 English sentences from Penn Treebank/CoNLL-2003. Tokens are words; outputs are 12 universal POS labels. Split 9,941/1,754/1,313 train/val/test. Domain proxy: 12x12 Jensen-Shannon distance from tag bigram co-occurrence. Lengths: 10-79 tokens.\n\nDataset 2 (protein_structure): 9,841 sequences from CB513 benchmark (proteinea/secondary_structure_prediction). Tokens are amino acids; outputs are 3-class DSSP labels H/E/C. Split 7,872/984/985. Domain proxy: 3x3 similarity blending empirical transitions with chemistry prior. Lengths: 40-500 residues.\n\nDataset 3 (synthetic_swiss_roll): 1,000 sequences from 8 states on Swiss-roll manifold in R3. Observations from N(phi_k, 0.5*I3); transitions via softmax of geodesic distances. Split 800/100/100. Domain proxy: 8x8 normalized geodesic distance matrix; ground-truth phi and A stored in metadata. Lengths: 50-100 steps.\n\nTotal 23,849 examples. Schema validated against exp_sel_data_out. Output 74 MB, under 100 MB limit. Reproducible via uv run data.py (loguru==0.7.3, numpy==2.4.4, Python 3.12).",
+  "original_path": "/ai-inventor/aii_data/runs/run_d3-iWo8DI5H9/3_invention_loop/iter_1/gen_art/gen_art_dataset_1",
+  "demo_path": "/ai-inventor/aii_data/runs/run_d3-iWo8DI5H9/4_gen_paper_repo/gen_art_dataset_1",
+  "out_expected_files": {
+    "notebook": "/ai-inventor/aii_data/runs/run_d3-iWo8DI5H9/4_gen_paper_repo/notebook_workspaces/gen_art_dataset_1/code_demo.ipynb",
+    "mini_data_file": "/ai-inventor/aii_data/runs/run_d3-iWo8DI5H9/4_gen_paper_repo/notebook_workspaces/gen_art_dataset_1/mini_demo_data.json"
+  },
+  "notebook_path": "/ai-inventor/aii_data/runs/run_d3-iWo8DI5H9/4_gen_paper_repo/gen_art_dataset_1/data_code_demo.ipynb"
+}

@@ -1,0 +1,15 @@
+[project]
+name = "met-hmm-experiment"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "loguru==0.7.3",
+    "numpy==2.4.4",
+    "psutil==7.2.2",
+    "scipy==1.17.1",
+    "tqdm==4.67.3",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

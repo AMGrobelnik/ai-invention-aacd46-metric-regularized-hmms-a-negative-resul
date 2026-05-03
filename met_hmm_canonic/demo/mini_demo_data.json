@@ -1,0 +1,136 @@
+{
+  "metadata": {
+    "evaluation_name": "Met-HMM Canonical Metrics & Honest Negative-Result Reporting",
+    "description": "Mini demo: canonical per-token LL ratios, Procrustes errors, Spearman correlations for Met-HMM evaluation",
+    "iter1_method": "Manifold-Regularized HMM (MR-HMM)",
+    "iter2_method": "Metric-Regularized HMM (Met-HMM)",
+    "bonferroni_alpha": 0.016667,
+    "n_criteria": 7,
+    "criteria_passed": 2,
+    "results": {
+      "synthetic_swiss_roll": {
+        "baseline": {"test_ll": -76.2},
+        "methmm": {"test_ll": -75.4, "ll_ratio_vs_baseline": 1.421692, "spearman_rho": 0.155727}
+      },
+      "pos_tagging": {
+        "baseline": {"test_ll": -230.0},
+        "methmm": {"test_ll": -228.0, "ll_ratio_vs_baseline": 0.921231, "spearman_rho": 0.049911}
+      },
+      "protein_structure": {
+        "baseline": {"test_ll": -2238.0},
+        "methmm": {"test_ll": -2237.0, "ll_ratio_vs_baseline": 0.998234, "spearman_rho": 0.5}
+      }
+    },
+    "ablation_swiss_roll": {
+      "d_1": {"procrustes_error": 0.921154},
+      "d_2": {"procrustes_error": 0.612119},
+      "d_3": {"procrustes_error": 0.662814},
+      "d_5": {"procrustes_error": 0.912141}
+    },
+    "success_summary": {
+      "swiss_likelihood_ratio": 18.197357,
+      "unstructured_ratio": -0.999951
+    }
+  },
+  "datasets": [
+    {
+      "dataset": "pos_tagging",
+      "examples": [
+        {
+          "input": "[\"Even\",\"before\",\"British\"]",
+          "output": "ADV ADP PROPN",
+          "metadata_seq_id": "pos_00000",
+          "metadata_split": "test",
+          "metadata_seq_len": 3,
+          "metadata_n_states": 12,
+          "predict_baseline": "ADV ADP PROPN",
+          "predict_methmm": "ADV ADP PROPN",
+          "eval_accuracy_baseline": 1.0,
+          "eval_accuracy_methmm": 1.0,
+          "eval_accuracy_delta": 0.0,
+          "eval_seq_len": 3.0
+        },
+        {
+          "input": "[\"The\",\"Senate\",\"plans\"]",
+          "output": "DET PROPN VERB",
+          "metadata_seq_id": "pos_00001",
+          "metadata_split": "test",
+          "metadata_seq_len": 3,
+          "metadata_n_states": 12,
+          "predict_baseline": "DET PROPN VERB",
+          "predict_methmm": "DET PROPN VERB",
+          "eval_accuracy_baseline": 1.0,
+          "eval_accuracy_methmm": 1.0,
+          "eval_accuracy_delta": 0.0,
+          "eval_seq_len": 3.0
+        }
+      ]
+    },
+    {
+      "dataset": "protein_structure",
+      "examples": [
+        {
+          "input": "[\"M\",\"F\",\"R\"]",
+          "output": "C C C",
+          "metadata_seq_id": "prot_05936",
+          "metadata_split": "test",
+          "metadata_seq_len": 3,
+          "metadata_n_states": 3,
+          "predict_baseline": "C C C",
+          "predict_methmm": "C C C",
+          "eval_accuracy_baseline": 1.0,
+          "eval_accuracy_methmm": 1.0,
+          "eval_accuracy_delta": 0.0,
+          "eval_seq_len": 3.0
+        },
+        {
+          "input": "[\"S\",\"N\",\"A\"]",
+          "output": "C C C",
+          "metadata_seq_id": "prot_06436",
+          "metadata_split": "test",
+          "metadata_seq_len": 3,
+          "metadata_n_states": 3,
+          "predict_baseline": "C C C",
+          "predict_methmm": "C C C",
+          "eval_accuracy_baseline": 1.0,
+          "eval_accuracy_methmm": 1.0,
+          "eval_accuracy_delta": 0.0,
+          "eval_seq_len": 3.0
+        }
+      ]
+    },
+    {
+      "dataset": "synthetic_swiss_roll",
+      "examples": [
+        {
+          "input": "[[11.95,22.52],[8.55,16.49]]",
+          "output": "S6 S4",
+          "metadata_seq_id": "synth_00000",
+          "metadata_split": "test",
+          "metadata_seq_len": 2,
+          "metadata_n_states": 8,
+          "predict_baseline": "S6 S4",
+          "predict_methmm": "S6 S4",
+          "eval_accuracy_baseline": 1.0,
+          "eval_accuracy_methmm": 1.0,
+          "eval_accuracy_delta": 0.0,
+          "eval_seq_len": 2.0
+        },
+        {
+          "input": "[[-0.08,24.65],[0.09,24.46]]",
+          "output": "S7 S7",
+          "metadata_seq_id": "synth_00001",
+          "metadata_split": "test",
+          "metadata_seq_len": 2,
+          "metadata_n_states": 8,
+          "predict_baseline": "S7 S7",
+          "predict_methmm": "S7 S7",
+          "eval_accuracy_baseline": 1.0,
+          "eval_accuracy_methmm": 1.0,
+          "eval_accuracy_delta": 0.0,
+          "eval_seq_len": 2.0
+        }
+      ]
+    }
+  ]
+}

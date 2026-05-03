@@ -1,0 +1,13 @@
+{
+  "id": "gen_art_evaluation_1",
+  "type": "code",
+  "title": "Met-HMM Canonical Metrics & Negative-Result Evaluation",
+  "summary": "## Met-HMM Evaluation: 10 Canonical Metrics Across 3 Benchmarks\n\n**Canonical Per-Token LL Ratio** \u2014 (l_met-l_std)/(|l_std|*N_tokens)*100. Swiss: +0.0055%; POS: +0.0003%; Protein: ~0.0000%. Iter_1 reconciliation: raw +18.20% shrinks to +0.0073% canonical \u2014 normalization artifact confirmed.\n\n**Procrustes Error (d=2)** \u2014 0.6121 (target <0.15): FAIL. Ablation: d=1 to 0.921, d=2 to 0.612, d=3 to 0.663, d=5 to 0.912.\n\n**Spearman rho** \u2014 Best 0.50 (protein, target >=0.65): FAIL. POS=0.050, Swiss=0.156.\n\n**Token Accuracy (test)** \u2014 POS: baseline 9.4%, MetHMM 7.3% (target >=97%): FAIL. Protein: 33.2% to 38.9% (target >=85%): FAIL. Swiss: 51.2% to 14.3%.\n\n**Lambda-Ablation Range** \u2014 lambda in {0,0.01,0.1,0.5,1.0} from Iter_1 per-sequence outputs. Range=0.0171% of median LL (target <0.02%): PASS. Flat curve confirms theta_ij absorbs geometric signal.\n\n**Sample Complexity** \u2014 Std HMM never reaches MR-HMM LL at N in {50,100,150}; ratio undefined: FAIL.\n\n**Wilcoxon** (Bonferroni a=0.0167) \u2014 Swiss p~0, POS p~0, Protein p=4.4e-5; all significant.\n\n**Unstructured Degradation** \u2014 0.0049% (target <=5%): PASS.\n\n**Verdicts** \u2014 2/7 pass: C5 (lambda flat) and C7 (unstructured control).\n\neval.py: pure Python, numpy==2.4.4, scipy==1.17.1, loguru==0.7.3. full_eval_out.json: 93 MB, per-example eval_accuracy_baseline/methmm/delta for 23,449 examples (iter_2 POS/protein/Swiss + iter_1 MR-HMM). mini: 66 KB. preview: 23 KB. pyproject.toml fully pinned.",
+  "original_path": "/ai-inventor/aii_data/runs/run_d3-iWo8DI5H9/3_invention_loop/iter_3/gen_art/gen_art_evaluation_1",
+  "demo_path": "/ai-inventor/aii_data/runs/run_d3-iWo8DI5H9/4_gen_paper_repo/gen_art_evaluation_1",
+  "out_expected_files": {
+    "notebook": "code_demo.ipynb",
+    "mini_data_file": "mini_demo_data.json"
+  },
+  "notebook_path": "/ai-inventor/aii_data/runs/run_d3-iWo8DI5H9/4_gen_paper_repo/gen_art_evaluation_1/eval_code_demo.ipynb"
+}

@@ -1,0 +1,136 @@
+{
+  "datasets": [
+    {
+      "dataset": "pos_tagging",
+      "examples": [
+        {
+          "input": "[\"Even\",\"before\",\"British\",\"Air\",\"'s\",\"announcement\",\"pilot\",\"union\",\"leaders\",\"had\",\"been\",\"meeting\",\"in\",\"Chicago\",\"yesterday\",\"to\",\"consider\",\"their\",\"options\"]",
+          "output": "ADV ADP PROPN PROPN PART NOUN NOUN NOUN NOUN VERB VERB NOUN ADP PROPN NOUN PART VERB PRON NOUN",
+          "metadata_seq_id": "pos_00000",
+          "metadata_split": "train",
+          "metadata_seq_len": 19,
+          "metadata_n_states": 12,
+          "metadata_task_type": "sequence_labeling",
+          "metadata_domain_proxy": "linguistic_distance",
+          "metadata_source": "batterydata/pos_tagging (HuggingFace) based on CoNLL-2003 + Penn Treebank",
+          "metadata_state_labels": "[\"NOUN\",\"PROPN\",\"VERB\",\"ADJ\",\"ADV\",\"PRON\",\"DET\",\"ADP\",\"CCONJ\",\"NUM\",\"PART\",\"INTJ\"]",
+          "metadata_proxy_matrix": "[[0.0,0.5231169345341388,0.18584863821233955,0.11778187538252362,0.21625065214448647,0.34645495838335344,0.2472237924555584,0.2836278811980312,0.3975708534667013,0.21780289412061926,0.4676126766063307..."
+        },
+        {
+          "input": "[\"The\",\"Senate\",\"plans\",\"to\",\"take\",\"up\",\"the\",\"measure\",\"quickly\",\"and\",\"is\",\"expected\",\"to\",\"pass\",\"it\"]",
+          "output": "DET PROPN VERB PART VERB PART DET NOUN ADV CCONJ VERB VERB PART VERB PRON",
+          "metadata_seq_id": "pos_00001",
+          "metadata_split": "train",
+          "metadata_seq_len": 15,
+          "metadata_n_states": 12,
+          "metadata_task_type": "sequence_labeling",
+          "metadata_domain_proxy": "linguistic_distance",
+          "metadata_source": "batterydata/pos_tagging (HuggingFace) based on CoNLL-2003 + Penn Treebank",
+          "metadata_state_labels": "[\"NOUN\",\"PROPN\",\"VERB\",\"ADJ\",\"ADV\",\"PRON\",\"DET\",\"ADP\",\"CCONJ\",\"NUM\",\"PART\",\"INTJ\"]",
+          "metadata_proxy_matrix": "[[0.0,0.5231169345341388,0.18584863821233955,0.11778187538252362,0.21625065214448647,0.34645495838335344,0.2472237924555584,0.2836278811980312,0.3975708534667013,0.21780289412061926,0.4676126766063307..."
+        },
+        {
+          "input": "[\"Under\",\"the\",\"statute\",\"agencies\",\"are\",\"provided\",\"defenses\",\"that\",\"normally\",\"are\",\"n't\",\"available\",\"in\",\"the\",\"private\",\"sector\",\"Mr.\",\"Ruvolo\",\"says\"]",
+          "output": "ADP DET NOUN NOUN VERB VERB NOUN ADP ADV VERB ADV ADJ ADP DET ADJ NOUN PROPN PROPN VERB",
+          "metadata_seq_id": "pos_00002",
+          "metadata_split": "train",
+          "metadata_seq_len": 19,
+          "metadata_n_states": 12,
+          "metadata_task_type": "sequence_labeling",
+          "metadata_domain_proxy": "linguistic_distance",
+          "metadata_source": "batterydata/pos_tagging (HuggingFace) based on CoNLL-2003 + Penn Treebank",
+          "metadata_state_labels": "[\"NOUN\",\"PROPN\",\"VERB\",\"ADJ\",\"ADV\",\"PRON\",\"DET\",\"ADP\",\"CCONJ\",\"NUM\",\"PART\",\"INTJ\"]",
+          "metadata_proxy_matrix": "[[0.0,0.5231169345341388,0.18584863821233955,0.11778187538252362,0.21625065214448647,0.34645495838335344,0.2472237924555584,0.2836278811980312,0.3975708534667013,0.21780289412061926,0.4676126766063307..."
+        }
+      ]
+    },
+    {
+      "dataset": "protein_structure",
+      "examples": [
+        {
+          "input": "[\"M\",\"F\",\"R\",\"N\",\"H\",\"A\",\"S\",\"R\",\"I\",\"T\",\"A\",\"A\",\"A\",\"A\",\"P\",\"W\",\"V\",\"L\",\"R\",\"T\",\"A\",\"C\",\"R\",\"Q\",\"K\",\"S\",\"D\",\"A\",\"K\",\"T\",\"P\",\"V\",\"W\",\"G\",\"H\",\"T\",\"Q\",\"L\",\"N\",\"R\",\"L\",\"S\",\"F\",\"L\",\"E\",\"T\",\"V\",\"P\",\"V\",\"V\"...",
+          "output": "C C C C C C C C C C C C C C C C C C C C C C C C C C C C C C C C C C H H H H C C C C C H H H H H H C C C C H H H H C C C C C C C C C H H H H C C C C C C C C C C C C H H H H H H H H H H H H H H H H H H ...",
+          "metadata_seq_id": "prot_05936",
+          "metadata_split": "train",
+          "metadata_seq_len": 329,
+          "metadata_n_states": 3,
+          "metadata_task_type": "sequence_labeling",
+          "metadata_domain_proxy": "dssp_similarity",
+          "metadata_source": "proteinea/secondary_structure_prediction (HuggingFace) - CB513 benchmark with DSSP annotations",
+          "metadata_state_labels": "[\"H\",\"E\",\"C\"]",
+          "metadata_proxy_matrix": "[[1.0,0.15282169449435778,0.2963354142270065],[0.15483264733410215,1.0,0.3494471571437909],[0.29056718117501606,0.30083689791108703,1.0]]"
+        },
+        {
+          "input": "[\"S\",\"N\",\"A\",\"M\",\"K\",\"K\",\"K\",\"I\",\"L\",\"A\",\"T\",\"L\",\"L\",\"T\",\"G\",\"L\",\"V\",\"L\",\"G\",\"T\",\"S\",\"L\",\"V\",\"G\",\"C\",\"G\",\"K\",\"T\",\"E\",\"G\",\"A\",\"E\",\"A\",\"G\",\"K\",\"K\",\"L\",\"V\",\"V\",\"S\",\"T\",\"W\",\"G\",\"L\",\"N\",\"E\",\"D\",\"V\",\"L\",\"K\"...",
+          "output": "C C C C C C C C C C C C C C C C C C C C C C C C C C C C C C C C C C C C E E E E E C C C C H H H H H H H H H H H H H H H H C C C E E E E E C C H H H H H H H H H H C C C C C C C E E E E E H H H H H H H ...",
+          "metadata_seq_id": "prot_06436",
+          "metadata_split": "train",
+          "metadata_seq_len": 351,
+          "metadata_n_states": 3,
+          "metadata_task_type": "sequence_labeling",
+          "metadata_domain_proxy": "dssp_similarity",
+          "metadata_source": "proteinea/secondary_structure_prediction (HuggingFace) - CB513 benchmark with DSSP annotations",
+          "metadata_state_labels": "[\"H\",\"E\",\"C\"]",
+          "metadata_proxy_matrix": "[[1.0,0.15282169449435778,0.2963354142270065],[0.15483264733410215,1.0,0.3494471571437909],[0.29056718117501606,0.30083689791108703,1.0]]"
+        },
+        {
+          "input": "[\"M\",\"T\",\"D\",\"M\",\"S\",\"I\",\"K\",\"F\",\"E\",\"L\",\"I\",\"D\",\"V\",\"P\",\"I\",\"P\",\"Q\",\"G\",\"T\",\"N\",\"V\",\"I\",\"I\",\"G\",\"Q\",\"A\",\"H\",\"F\",\"I\",\"K\",\"T\",\"V\",\"E\",\"D\",\"L\",\"Y\",\"E\",\"A\",\"L\",\"V\",\"T\",\"S\",\"V\",\"P\",\"G\",\"V\",\"K\",\"F\",\"G\",\"I\"...",
+          "output": "C C C C C C E E E E E E C C C C C C C E E E E E E C C C C C H H H H H H H H H H C C C C C C E E E E E E E C C C C C C C E E E E E C C H H H H H H H H H H H H H H C C C C E E E E E E E C C C H H H H H ...",
+          "metadata_seq_id": "prot_01243",
+          "metadata_split": "train",
+          "metadata_seq_len": 167,
+          "metadata_n_states": 3,
+          "metadata_task_type": "sequence_labeling",
+          "metadata_domain_proxy": "dssp_similarity",
+          "metadata_source": "proteinea/secondary_structure_prediction (HuggingFace) - CB513 benchmark with DSSP annotations",
+          "metadata_state_labels": "[\"H\",\"E\",\"C\"]",
+          "metadata_proxy_matrix": "[[1.0,0.15282169449435778,0.2963354142270065],[0.15483264733410215,1.0,0.3494471571437909],[0.29056718117501606,0.30083689791108703,1.0]]"
+        }
+      ]
+    },
+    {
+      "dataset": "synthetic_swiss_roll",
+      "examples": [
+        {
+          "input": "[[11.950086725546393,22.51808274076037,3.3164964645573525],[-8.54600560164581,16.492491630155072,-6.454106592588923],[-7.268782365572817,14.011127558859986,5.84541655794266],[-6.27863979830201,13.8051...",
+          "output": "S6 S4 S3 S3 S3 S4 S5 S4 S3 S2 S2 S2 S1 S2 S1 S1 S1 S0 S0 S1 S2 S3 S2 S1 S0 S0 S0 S0 S0 S0 S0 S0 S0 S1 S2 S4 S3 S4 S2 S3 S1 S2 S2 S0 S1 S1 S0 S0 S0 S1 S0 S0 S0 S0",
+          "metadata_seq_id": "synth_00000",
+          "metadata_split": "train",
+          "metadata_seq_len": 54,
+          "metadata_n_states": 8,
+          "metadata_task_type": "sequence_labeling",
+          "metadata_domain_proxy": "geodesic_distance",
+          "metadata_source": "Programmatically generated Swiss roll manifold in R^3",
+          "metadata_state_labels": "[\"S0\",\"S1\",\"S2\",\"S3\",\"S4\",\"S5\",\"S6\",\"S7\"]",
+          "metadata_proxy_matrix": "[[0.0,0.1428571428571429,0.2857142857142858,0.4285714285714286,0.5714285714285716,0.7142857142857143,0.8571428571428572,1.0],[0.1428571428571429,0.0,0.1428571428571429,0.28571428571428575,0.4285714285..."
+        },
+        {
+          "input": "[[-0.07725283962494245,24.65202869416465,14.025237532713819],[0.0882866792268633,24.457805963883317,14.182411831968006],[13.728815797433601,23.081279448497977,2.4195924310823353],[-0.7317210009184938,...",
+          "output": "S7 S7 S6 S7 S5 S5 S5 S4 S2 S1 S1 S0 S1 S3 S2 S2 S0 S2 S2 S2 S2 S2 S1 S3 S3 S3 S2 S0 S0 S1 S1 S1 S2 S1 S1 S3 S2 S2 S4 S7 S7 S7 S6 S7 S7 S7 S7 S7 S4 S5 S6 S7 S7 S6 S4 S5 S7 S7 S7 S5 S3 S3 S3 S1 S1 S2",
+          "metadata_seq_id": "synth_00001",
+          "metadata_split": "train",
+          "metadata_seq_len": 66,
+          "metadata_n_states": 8,
+          "metadata_task_type": "sequence_labeling",
+          "metadata_domain_proxy": "geodesic_distance",
+          "metadata_source": "Programmatically generated Swiss roll manifold in R^3",
+          "metadata_state_labels": "[\"S0\",\"S1\",\"S2\",\"S3\",\"S4\",\"S5\",\"S6\",\"S7\"]",
+          "metadata_proxy_matrix": "[[0.0,0.1428571428571429,0.2857142857142858,0.4285714285714286,0.5714285714285716,0.7142857142857143,0.8571428571428572,1.0],[0.1428571428571429,0.0,0.1428571428571429,0.28571428571428575,0.4285714285..."
+        },
+        {
+          "input": "[[6.264364315691722,19.39725415702692,-9.594416746859986],[12.76046732633154,22.114465545660796,2.761010315779643],[0.2151506794787844,24.574231405407115,14.469959559310784],[0.18326570361862277,24.85...",
+          "output": "S5 S6 S7 S7 S5 S6 S6 S7 S7 S6 S7 S7 S5 S4 S3 S3 S3 S1 S2 S2 S2 S2 S0 S1 S2 S3 S4 S4 S7 S5 S5 S3 S4 S2 S3 S2 S2 S4 S3 S3 S1 S5 S5 S5 S4 S3 S3 S2 S2 S1 S2 S5 S5 S5 S3 S3 S1 S0 S0 S1 S2 S1 S1 S2 S4 S2 S2...",
+          "metadata_seq_id": "synth_00002",
+          "metadata_split": "train",
+          "metadata_seq_len": 77,
+          "metadata_n_states": 8,
+          "metadata_task_type": "sequence_labeling",
+          "metadata_domain_proxy": "geodesic_distance",
+          "metadata_source": "Programmatically generated Swiss roll manifold in R^3",
+          "metadata_state_labels": "[\"S0\",\"S1\",\"S2\",\"S3\",\"S4\",\"S5\",\"S6\",\"S7\"]",
+          "metadata_proxy_matrix": "[[0.0,0.1428571428571429,0.2857142857142858,0.4285714285714286,0.5714285714285716,0.7142857142857143,0.8571428571428572,1.0],[0.1428571428571429,0.0,0.1428571428571429,0.28571428571428575,0.4285714285..."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,294 @@
+{
+  "metadata": {
+    "evaluation_name": "MR-HMM Comprehensive Statistical Evaluation",
+    "hypothesis_id": "gen_plan_evaluation_1_idx5",
+    "timestamp": "2026-05-03T12:22:01.113325Z",
+    "n_seeds": 5,
+    "seeds": [
+      42,
+      123,
+      7
+    ],
+    "tasks": [
+      "SwissRoll",
+      "Unstructured",
+      "POSTagging"
+    ],
+    "success_criteria": {
+      "swiss_procrustes_lt_015": {
+        "pass": false,
+        "value": 0.38328773734548033,
+        "threshold": 0.15
+      },
+      "swiss_test_ll_ratio_ge_1_1": {
+        "pass": false,
+        "value": 1.003720447177464,
+        "threshold": 1.0,
+        "note": "Ratio = |MR_HMM_ll| / |std_ll|; pass if <=1.0 (MR-HMM better)"
+      },
+      "unstructured_degradation_le_5pct": {
+        "pass": true,
+        "value": 0.03225334773750439,
+        "threshold": -5.0,
+        "note": "Positive = MR-HMM better, negative = degradation"
+      },
+      "pos_accuracy_ge_097": {
+        "pass": false,
+        "value": 0.2715021799445105,
+        "threshold": 0.97
+      },
+      "pos_spearman_ge_065": {
+        "pass": false,
+        "value": null,
+        "threshold": 0.65
+      },
+      "protein_accuracy_ge_085": {
+        "pass": false,
+        "value": 0.42329309952174904,
+        "threshold": 0.85
+      },
+      "split_sensitivity_lt_5pct": {
+        "pass": true,
+        "value": 0.07272537358143003,
+        "threshold": 5.0
+      }
+    },
+    "optimal_lambda": "0.0",
+    "optimal_manifold_dim": "2",
+    "lambda_ablation": {
+      "0.0": {
+        "mean_test_ll": -9157.812896689222,
+        "std_test_ll": 73.96989000624704,
+        "mean_procrustes": 0.3558374755660985
+      },
+      "0.01": {
+        "mean_test_ll": -9157.81308867108,
+        "std_test_ll": 73.97013200734754,
+        "mean_procrustes": 0.35768426435786727
+      },
+      "0.1": {
+        "mean_test_ll": -9158.079562188019,
+        "std_test_ll": 74.32948423190764,
+        "mean_procrustes": 0.3661254137257058
+      },
+      "1.0": {
+        "mean_test_ll": -10783.047072342499,
+        "std_test_ll": 757.4222056882302,
+        "mean_procrustes": 0.41907000113698156
+      },
+      "10.0": {
+        "mean_test_ll": -11157.924988456036,
+        "std_test_ll": 1.842245400994701,
+        "mean_procrustes": 0.3873459888256846
+      }
+    },
+    "dim_ablation": {
+      "1": {
+        "mean_test_ll": null,
+        "std_test_ll": null,
+        "mean_procrustes": null
+      },
+      "2": {
+        "mean_test_ll": -9158.079562188019,
+        "std_test_ll": 74.32948423190764,
+        "mean_procrustes": 0.3661254137257058
+      },
+      "3": {
+        "mean_test_ll": null,
+        "std_test_ll": null,
+        "mean_procrustes": null
+      },
+      "5": {
+        "mean_test_ll": null,
+        "std_test_ll": null,
+        "mean_procrustes": null
+      }
+    },
+    "split_sensitivity": {
+      "0.6": {
+        "mr_hmm_mean_test_ll": -9146.628993673487,
+        "std_hmm_mean_test_ll": -9166.590709957945
+      },
+      "0.8": {
+        "mr_hmm_mean_test_ll": -9142.257516300979,
+        "std_hmm_mean_test_ll": -9146.947638197213
+      },
+      "1.0": {
+        "mr_hmm_mean_test_ll": -9158.040534456235,
+        "std_hmm_mean_test_ll": -9124.041164804596
+      }
+    },
+    "significance_results": {
+      "SwissRoll": {
+        "mr_vs_std": {
+          "p_value": 0.6875,
+          "cohen_d": -0.3115418065412803,
+          "mean_diff": -33.94482085886375,
+          "mean_a": -9157.799895184111,
+          "mean_b": -9123.855074325247,
+          "improvement_pct": -0.37204471774639364,
+          "p_bonferroni": 1.0,
+          "significant_bonferroni": false
+        },
+        "neural_vs_std": {
+          "p_value": 1.0,
+          "cohen_d": -59.86485728024994,
+          "mean_diff": -2028.6825625699184,
+          "mean_a": -11152.537636895167,
+          "mean_b": -9123.855074325247,
+          "improvement_pct": -22.23492751741159
+        }
+      },
+      "Unstructured": {
+        "mr_vs_std": {
+          "p_value": 0.40625,
+          "cohen_d": 0.24532331538809132,
+          "mean_diff": 2.5454889712238584,
+          "mean_a": -7889.6243159778705,
+          "mean_b": -7892.169804949095,
+          "improvement_pct": 0.03225334773750439,
+          "p_bonferroni": 1.0,
+          "significant_bonferroni": false
+        },
+        "neural_vs_std": {
+          "p_value": 1.0,
+          "cohen_d": -8.180420221847157,
+          "mean_diff": -318.2315064188448,
+          "mean_a": -8210.40131136794,
+          "mean_b": -7892.169804949095,
+          "improvement_pct": -4.032243531041116
+        }
+      },
+      "POSTagging": {
+        "mr_vs_std": {
+          "p_value": null,
+          "cohen_d": null,
+          "mean_diff": null,
+          "mean_a": null,
+          "mean_b": 128777.61331985099,
+          "improvement_pct": null,
+          "p_bonferroni": 1.0,
+          "significant_bonferroni": false
+        },
+        "neural_vs_std": {
+          "p_value": 1.0,
+          "cohen_d": -3.030728879772213,
+          "mean_diff": -100782.82065191088,
+          "mean_a": 27994.79266794013,
+          "mean_b": 128777.61331985099,
+          "improvement_pct": -78.26113410068547
+        }
+      },
+      "Protein": {
+        "mr_vs_std": {
+          "p_value": 1.0,
+          "cohen_d": -3.0199389615239043,
+          "mean_diff": -34249.96734438309,
+          "mean_a": -180006.4905815911,
+          "mean_b": -145756.52323720796,
+          "improvement_pct": -23.498068274202602,
+          "p_bonferroni": 1.0,
+          "significant_bonferroni": false
+        },
+        "neural_vs_std": {
+          "p_value": 1.0,
+          "cohen_d": -3.2309127693533988,
+          "mean_diff": -34793.71632363332,
+          "mean_a": -180550.2395608413,
+          "mean_b": -145756.52323720796,
+          "improvement_pct": -23.871121203274797
+        }
+      }
+    },
+    "wall_time_s": 561.0968565940857
+  },
+  "metrics_agg": {
+    "swissroll_mr_hmm_test_ll": -9157.799895184111,
+    "swissroll_std_hmm_test_ll": -9123.855074325247,
+    "swissroll_improvement_pct": -0.3720447177463977,
+    "swissroll_wilcoxon_p": 0.6875,
+    "swissroll_cohens_d": -0.3115418065412803,
+    "unstructured_mr_hmm_test_ll": -7889.6243159778705,
+    "unstructured_std_hmm_test_ll": -7892.169804949095,
+    "unstructured_improvement_pct": 0.032253347737504795,
+    "unstructured_wilcoxon_p": 0.40625,
+    "unstructured_cohens_d": 0.24532331538809132,
+    "postagging_std_hmm_test_ll": 128777.61331985099,
+    "protein_mr_hmm_test_ll": -180006.4905815911,
+    "protein_std_hmm_test_ll": -145756.52323720796,
+    "protein_improvement_pct": -23.498068274202616,
+    "protein_wilcoxon_p": 1.0,
+    "protein_cohens_d": -3.0199389615239043,
+    "lambda_0p0_mean_test_ll": -9157.812896689222,
+    "lambda_0p01_mean_test_ll": -9157.81308867108,
+    "lambda_0p1_mean_test_ll": -9158.079562188019,
+    "lambda_1p0_mean_test_ll": -10783.047072342499,
+    "lambda_10p0_mean_test_ll": -11157.924988456036,
+    "optimal_lambda_test_ll": -9157.812896689222,
+    "dim_2_mean_test_ll": -9158.079562188019,
+    "split_sensitivity_std_pct": 0.07272537358143003,
+    "n_success_criteria_passed": 2.0,
+    "n_success_criteria_total": 7.0,
+    "success_rate": 0.2857142857142857,
+    "total_wall_time_s": 561.0754749774933,
+    "n_seeds": 5.0
+  },
+  "datasets": [
+    {
+      "dataset": "SwissRoll",
+      "examples": [
+        {
+          "input": "{\"task\": \"SwissRoll\", \"n_seeds\": 5, \"seeds\": [42, 123, 7, 999, 2024], \"n_train\": 150, \"n_test\": 50, \"N_states\": 8, \"D\": 3, \"manifold_dim\": 2, \"lambda\": 0.1, \"max_iter\": 80}",
+          "output": "{\"statistical_significance\": {\"mr_vs_std\": {\"statistic\": 6.0, \"p_value\": 0.6875, \"cohen_d\": -0.3115418065412803, \"mean_diff\": -33.94482085886375, \"mean_a\": -9157.799895184111, \"mean_b\": -9123.85507432...",
+          "eval_mr_hmm_test_ll_mean": -9157.799895184111,
+          "eval_std_hmm_test_ll_mean": -9123.855074325247,
+          "eval_improvement_pct": -0.3720447177463977,
+          "eval_wilcoxon_p_value": 0.6875,
+          "eval_wilcoxon_p_bonferroni": 1.0,
+          "eval_cohens_d": -0.3115418065412803,
+          "eval_silhouette_score": 0.48183624302658146,
+          "eval_timing_overhead_ratio": 1.2471704128071468,
+          "predict_best_method": "StandardHMM",
+          "predict_recommendation": "StandardHMM recommended"
+        }
+      ]
+    },
+    {
+      "dataset": "Unstructured",
+      "examples": [
+        {
+          "input": "{\"task\": \"Unstructured\", \"n_seeds\": 5, \"seeds\": [42, 123, 7, 999, 2024], \"n_train\": 150, \"n_test\": 50, \"N_states\": 8, \"D\": 3, \"manifold_dim\": 2, \"lambda\": 0.1, \"max_iter\": 80}",
+          "output": "{\"statistical_significance\": {\"mr_vs_std\": {\"statistic\": 9.0, \"p_value\": 0.40625, \"cohen_d\": 0.24532331538809132, \"mean_diff\": 2.5454889712238584, \"mean_a\": -7889.6243159778705, \"mean_b\": -7892.169804...",
+          "eval_mr_hmm_test_ll_mean": -7889.6243159778705,
+          "eval_std_hmm_test_ll_mean": -7892.169804949095,
+          "eval_improvement_pct": 0.032253347737504795,
+          "eval_wilcoxon_p_value": 0.40625,
+          "eval_wilcoxon_p_bonferroni": 1.0,
+          "eval_cohens_d": 0.24532331538809132,
+          "eval_silhouette_score": 0.40747535594663264,
+          "eval_timing_overhead_ratio": 1.0450336200962969,
+          "predict_best_method": "MR-HMM",
+          "predict_recommendation": "MR-HMM recommended"
+        }
+      ]
+    },
+    {
+      "dataset": "POSTagging",
+      "examples": [
+        {
+          "input": "{\"task\": \"POSTagging\", \"n_seeds\": 5, \"seeds\": [42, 123, 7, 999, 2024], \"n_train\": 400, \"n_test\": 100, \"N_states\": 12, \"D\": 10, \"manifold_dim\": 3, \"lambda\": 0.1, \"max_iter\": 60}",
+          "output": "{\"statistical_significance\": {\"mr_vs_std\": {\"statistic\": NaN, \"p_value\": NaN, \"cohen_d\": NaN, \"mean_diff\": NaN, \"mean_a\": NaN, \"mean_b\": 128777.61331985099, \"improvement_pct\": NaN, \"p_bonferroni\": 1.0...",
+          "eval_mr_hmm_test_ll_mean": -999.0,
+          "eval_std_hmm_test_ll_mean": 128777.61331985099,
+          "eval_improvement_pct": -999.0,
+          "eval_wilcoxon_p_value": -999.0,
+          "eval_wilcoxon_p_bonferroni": 1.0,
+          "eval_cohens_d": -999.0,
+          "eval_timing_overhead_ratio": 1.520497490120049,
+          "predict_best_method": "StandardHMM",
+          "predict_recommendation": "StandardHMM recommended"
+        }
+      ]
+    }
+  ]
+}
